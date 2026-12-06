@@ -25,6 +25,14 @@
             >
               {{ formatNum(t.amount) }}원
             </span>
+            <button
+              type="button"
+              class="t-delete"
+              aria-label="거래 삭제"
+              @click="onDelete(t)"
+            >
+              ✕
+            </button>
           </div>
         </div>
       </div>
@@ -39,6 +47,15 @@ defineProps({
 });
 
 const formatNum = (n) => n?.toLocaleString('ko-KR') || 0;
+
+// 삭제 버튼을 누르면 확인 후 Home.vue 로 거래 id 를 전달해요
+const emit = defineEmits(['delete']);
+
+const onDelete = (t) => {
+  if (confirm(`'${t.title || t.name}' 내역을 삭제할까요?`)) {
+    emit('delete', t.id);
+  }
+};
 </script>
 
 <style scoped>
@@ -105,6 +122,24 @@ const formatNum = (n) => n?.toLocaleString('ko-KR') || 0;
   font-weight: 600;
   color: #111827;
   font-size: 15px;
+}
+.t-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.t-delete {
+  border: none;
+  background: transparent;
+  color: #9ca3af;
+  font-size: 14px;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+.t-delete:hover {
+  color: #f04452;
+  background: #fef2f2;
 }
 .income {
   color: #3182f6; /* 파란색 */

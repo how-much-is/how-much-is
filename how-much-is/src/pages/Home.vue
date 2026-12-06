@@ -15,6 +15,7 @@
         <DayDetail
           :selectedDate="selectedDate"
           :transactions="selectedDayTransactions"
+          @delete="removeTransaction"
         />
       </div>
       <div class="left-section">
@@ -258,6 +259,7 @@ const submitForm = async () => {
     name: saved.title,
     amount: form.value.type === 'expense' ? -saved.amount : saved.amount,
     type: form.value.type,
+    categoryId: saved.categoryId,
   });
   form.value = { type: 'expense', name: '', amount: '', date: '' };
   closeModal();
